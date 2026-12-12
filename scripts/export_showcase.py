@@ -21,11 +21,12 @@ import shutil
 import tempfile
 from pathlib import Path
 
-import evosim  # noqa: F401  (registers custom environments)
 import gymnasium as gym
 import numpy as np
 from stable_baselines3 import PPO, SAC
 from stable_baselines3.common.vec_env import DummyVecEnv, VecNormalize
+
+import evosim  # noqa: F401  (registers custom environments)
 
 OUT_DIR = Path("frontend/data")
 VIDEO_DIR = OUT_DIR / "videos"
@@ -104,7 +105,7 @@ def record_video(env_id: str, model_path, vec_path, slug: str) -> str:
         episode_lengths = []
         for episode in range(3):
             obs, _ = env.reset(seed=episode)
-            for step in range(MAX_VIDEO_STEPS):
+            for step in range(MAX_VIDEO_STEPS):  # noqa: B007 (step is read after the loop)
                 if model is not None:
                     model_obs = vn.normalize_obs(obs[None])[0] if vn else obs
                     action, _ = model.predict(model_obs, deterministic=True)
@@ -137,7 +138,7 @@ def mean_return(env_id: str, model_path, vec_path) -> float:
     model = cls.load(str(model_path), env=env) if model_path else None
 
     returns = []
-    for episode in range(EVAL_EPISODES):
+    for _episode in range(EVAL_EPISODES):
         obs = env.reset()
         done, total = False, 0.0
         while not done:

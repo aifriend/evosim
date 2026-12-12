@@ -11,10 +11,11 @@ Examples:
 import argparse
 from pathlib import Path
 
-import evosim  # noqa: F401  (registers custom environments)
 import gymnasium as gym
 from stable_baselines3 import PPO, SAC
 from stable_baselines3.common.vec_env import DummyVecEnv, VecNormalize
+
+import evosim  # noqa: F401  (registers custom environments)
 
 
 def algo_name(model_path: Path) -> str:

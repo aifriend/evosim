@@ -9,12 +9,13 @@ Examples:
 import argparse
 from pathlib import Path
 
-import evosim  # noqa: F401  (registers custom environments)
 import gymnasium as gym
 from stable_baselines3 import PPO, SAC
 from stable_baselines3.common.callbacks import CheckpointCallback, EvalCallback
 from stable_baselines3.common.env_util import make_vec_env
 from stable_baselines3.common.vec_env import VecNormalize
+
+import evosim  # noqa: F401  (registers custom environments)
 
 ALGOS = {"ppo": PPO, "sac": SAC}
 
