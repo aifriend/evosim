@@ -161,8 +161,22 @@ dialog.addEventListener("close", () => {
   history.replaceState(null, "", location.pathname);
 });
 
+/* ---------- how many clips show a trained policy ---------- */
+
+// Counted from the data, so the sentence stays true when more bodies are trained.
+function trainedSentence(sims) {
+  const trained = sims.filter((s) => !isUntrained(s)).length;
+  const rest = sims.length - trained;
+  if (!rest) return `All ${sims.length} clips show a trained policy.`;
+  const start = trained
+    ? `So far, ${trained} of the ${sims.length} clips ${trained === 1 ? "shows" : "show"} a trained policy.`
+    : "No clip shows a trained policy yet.";
+  return `${start} The ${rest === 1 ? "one" : "ones"} tagged BEFORE ${rest === 1 ? "shows" : "show"} random actions, before any training.`;
+}
+
 /* ---------- boot ---------- */
 
+if (SIMS.length) document.getElementById("trained").textContent = trainedSentence(SIMS);
 renderFilters();
 renderGallery();
 
