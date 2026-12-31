@@ -120,8 +120,16 @@ python scripts/export_showcase.py          # records videos + metrics
 python -m http.server --directory frontend # then open http://localhost:8000
 ```
 
-The frontend is dependency-free (vanilla HTML/CSS/JS) and can be deployed
-as-is to GitHub Pages. The design brief for the frontend team is in
+The frontend is dependency-free (vanilla HTML/CSS/JS). It is online at
+[evosim.jafdl.com](https://evosim.jafdl.com), served by Firebase Hosting with the
+settings in `firebase.json`. To publish it again:
+
+```bash
+firebase deploy --only hosting --project jafdl-web
+```
+
+The sentence on the page about trained clips is counted from `data/sims.js`.
+The design brief for the frontend team is in
 [docs/frontend-brief.md](docs/frontend-brief.md).
 
 ## Results
