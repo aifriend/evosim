@@ -50,16 +50,13 @@ function policyLabel(sim) {
 function card(sim) {
   const el = document.createElement("article");
   el.className = "card" + (isUntrained(sim) ? " before" : "");
-  el.tabIndex = 0;
-  el.setAttribute("role", "button");
-  el.setAttribute("aria-label", `${sim.id} — ${sim.kind}, policy ${policyLabel(sim)}, mean return ${sim.meanReturn}`);
   el.innerHTML = `
     ${isUntrained(sim) ? '<span class="before-tag">BEFORE</span>' : ""}
-    <video src="${sim.video}" muted loop playsinline preload="metadata"></video>
+    <video src="${sim.video}" muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video>
     <div class="card-body">
-      <h3 class="card-title">${sim.id}
+      <h2 class="card-title"><button class="card-open" type="button">${sim.id}</button>
         <span class="kind" data-kind="${sim.kind}"><span class="dot"></span>${sim.kind}</span>
-      </h3>
+      </h2>
       <div class="card-foot">
         <span class="policy">${policyLabel(sim)}</span>
         <span class="mu">&mu; ${sim.meanReturn}</span>
@@ -71,14 +68,8 @@ function card(sim) {
     el.addEventListener("mouseenter", () => v.play());
     el.addEventListener("mouseleave", () => v.pause());
   }
-  const open = () => openDetail(sim);
-  el.addEventListener("click", open);
-  el.addEventListener("keydown", (e) => {
-    if (e.key === "Enter" || e.key === " ") {
-      e.preventDefault();
-      open();
-    }
-  });
+  // The button covers the whole card (see .card-open in style.css).
+  el.querySelector(".card-open").addEventListener("click", () => openDetail(sim));
   return el;
 }
 
