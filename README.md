@@ -128,6 +128,9 @@ settings in `firebase.json`. To publish it again:
 firebase deploy --only hosting --project jafdl-web
 ```
 
+The old address, `aifriend.github.io/evosim`, forwards to it, because
+`evosim.jafdl.com` is the custom domain in this repository's Pages settings.
+
 The sentence on the page about trained clips is counted from `data/sims.js`.
 The design brief for the frontend team is in
 [docs/frontend-brief.md](docs/frontend-brief.md).
